@@ -29,7 +29,8 @@ npm test
 - **Flexible coordinate input** — accepts decimal degrees (`DD`), degrees
   decimal minutes (`DMM`, including the original site's `N43 23.820 W03 58.011`
   style) and degrees/minutes/seconds (`DMS`), with N/S/E/W prefix or suffix.
-  Picked points and solutions are shown in all formats with copy buttons.
+  Picked points and solutions are shown in all formats with copy buttons, and a
+  compact **Nav** button opens the selected point in Apple Maps.
 - **Circle management** — add, edit, delete, zoom to, temporarily exclude, or
   clear distance circles. Each circle is rendered on the map and listed in the
   sidebar.

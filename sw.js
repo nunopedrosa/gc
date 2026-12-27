@@ -1,6 +1,6 @@
 /* Service worker for Reverse Geocache Helper. Keep VERSION aligned with src/config.js. */
 
-const VERSION = '1.1.0';
+const VERSION = '1.1.1';
 const CACHE_PREFIX = 'reverse-geocache-helper-';
 const CACHE_VERSION = VERSION;
 const SHELL_CACHE = `${CACHE_PREFIX}shell-${CACHE_VERSION}`;

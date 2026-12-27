@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-version="1.1.0">
+<html lang="en" data-version="1.1.1">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -102,8 +102,8 @@
           </div>
 
           <div class="point-fields">
-            <label class="inline-field" for="coord-input">
-              <span class="inline-label" data-i18n="point.coordinate">Coordinate</span>
+            <div class="inline-field coord-row">
+              <label class="inline-label" for="coord-input" data-i18n="point.coordinate">Coordinate</label>
               <input
                 id="coord-input"
                 class="mono coord-input"
@@ -115,7 +115,24 @@
                 data-i18n-placeholder="point.coordinatePlaceholder"
                 aria-describedby="coord-error point-hint"
               />
-            </label>
+              <a
+                id="nav-btn"
+                class="btn secondary nav-btn is-inactive"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Go to in Apple Maps"
+                title="Go to in Apple Maps"
+                data-i18n-aria-label="point.navTitle"
+                data-i18n-title="point.navTitle"
+                aria-disabled="true"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 11 22 2l-9 19-2-8-8-2Z" />
+                </svg>
+                <span data-i18n="point.nav">Nav</span>
+              </a>
+            </div>
             <p id="coord-error" class="field-error" role="alert" hidden></p>
 
             <div class="inline-pair">

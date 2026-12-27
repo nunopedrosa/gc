@@ -43,6 +43,7 @@ const els = {
   settingsBtn: $('settings-btn'),
   languageSelect: $('language-select'),
   coordInput: $('coord-input'),
+  navBtn: $('nav-btn'),
   coordError: $('coord-error'),
   latInput: $('lat-input'),
   lngInput: $('lng-input'),
@@ -544,6 +545,7 @@ function applyLanguageDom() {
   if (!mapReady) renderMapFallback();
   updateMapLayerLabels();
   updateEditUI();
+  updateNavButton();
   renderCoordError();
   renderDataError();
   renderAll();
@@ -734,6 +736,24 @@ function fitMap(animate = true, silent = false) {
 /* Point selection UI                                                  */
 /* ------------------------------------------------------------------ */
 
+function appleMapsUrl(lat, lng) {
+  const latText = trimFixed(lat, 6);
+  const lngText = trimFixed(lng, 6);
+  return `https://maps.apple.com/?ll=${latText},${lngText}&q=${latText},${lngText}`;
+}
+
+function updateNavButton() {
+  const active = Boolean(picked);
+  els.navBtn.classList.toggle('is-inactive', !active);
+  if (active) {
+    els.navBtn.setAttribute('href', appleMapsUrl(picked.lat, picked.lng));
+    els.navBtn.removeAttribute('aria-disabled');
+  } else {
+    els.navBtn.removeAttribute('href');
+    els.navBtn.setAttribute('aria-disabled', 'true');
+  }
+}
+
 function updateFormatOutputs() {
   const hasPoint = Boolean(picked);
   els.pointDmm.textContent = hasPoint
@@ -745,6 +765,7 @@ function updateFormatOutputs() {
   document.querySelectorAll('[data-copy-point]').forEach(function (btn) {
     btn.disabled = !hasPoint;
   });
+  updateNavButton();
 }
 
 function updateAddButton() {
@@ -1912,6 +1933,23 @@ function bindEvents() {
         t('toast.pointCopied', { format: format.toUpperCase() })
       );
     });
+  });
+
+  els.navBtn.addEventListener('click', function (event) {
+    if (coordDirty) {
+      if (!applyCoordInput({ normalize: true })) {
+        event.preventDefault();
+        els.coordInput.focus();
+        return;
+      }
+    }
+    if (!picked) {
+      event.preventDefault();
+      toast(t('toast.pickPointFirst'));
+      els.coordInput.focus();
+      return;
+    }
+    els.navBtn.setAttribute('href', appleMapsUrl(picked.lat, picked.lng));
   });
 
   els.circleList.addEventListener('click', function (event) {

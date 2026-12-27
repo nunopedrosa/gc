@@ -10,7 +10,7 @@ export const PALETTE = [
 ];
 
 export const APP_CONFIG = {
-  version: '1.1.0',
+  version: '1.1.1',
   build: '2026-12-27',
   backupApp: 'basecentral-gc',
   backupSchema: 1,

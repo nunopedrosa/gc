@@ -1300,3 +1300,54 @@ body.modal-open {
     max-height: calc(100dvh - 16px);
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Apple Maps navigation button                                        */
+/* ------------------------------------------------------------------ */
+
+.coord-row .inline-label {
+  flex: 0 0 auto;
+}
+
+.nav-btn {
+  flex: 0 0 auto;
+  height: 29px;
+  padding: 0 7px;
+  gap: 4px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  text-decoration: none;
+}
+
+.nav-btn svg {
+  width: 14px;
+  height: 14px;
+  display: block;
+}
+
+.nav-btn.is-inactive {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.nav-btn.is-inactive:hover {
+  background: #fff;
+  border-color: var(--line-strong);
+}
+
+@media (max-width: 360px) {
+  .nav-btn {
+    width: 28px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .nav-btn span {
+    display: none;
+  }
+
+  #coord-input {
+    padding: 4px 5px;
+    font-size: 11px;
+  }
+}
