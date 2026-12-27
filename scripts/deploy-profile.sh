@@ -9,6 +9,10 @@ PUBLIC_FILES='index.html
 styles.css
 manifest.webmanifest
 sw.js
+src/config.js
+src/i18n.js
+src/backup.js
+src/pwa.js
 src/app.js
 src/geo.js
 icons/favicon.svg

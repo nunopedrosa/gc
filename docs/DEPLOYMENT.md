@@ -27,6 +27,10 @@ index.html
 styles.css
 manifest.webmanifest
 sw.js
+src/config.js
+src/i18n.js
+src/backup.js
+src/pwa.js
 src/app.js
 src/geo.js
 icons/favicon.svg
@@ -58,8 +62,9 @@ allowlist. `--verify` runs an HTTP check on the configured URL after publishing.
 
 `hosting/dreamhost.htaccess` installs MIME types for `.webmanifest`, `.js` and
 `.svg`, sets revalidation headers for runtime files, and disables caching for
-`sw.js`. The service worker itself uses a versioned app-shell cache; bump
-`CACHE_VERSION` in `sw.js` when shell assets change. Confirm deployed headers
+`sw.js`. The service worker uses a versioned app-shell cache; keep `VERSION` in `sw.js`,
+`APP_CONFIG.version` in `src/config.js` and `data-version` in `index.html`
+synchronized when shell assets change. Confirm deployed headers
 and the update flow on the host; a local service-worker test is not proof of
 host caching.
 

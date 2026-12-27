@@ -11,6 +11,26 @@ const R_EARTH = 6371008.8; // mean Earth radius in metres
 const D2R = Math.PI / 180;
 const R2D = 180 / Math.PI;
 
+function makeError(code, message, params) {
+  const error = new Error(message);
+  error.code = code;
+  if (params) error.params = params;
+  return error;
+}
+
+function fail(code, message, params) {
+  throw makeError(code, message, params);
+}
+
+function entryError(index, error) {
+  const wrapped = makeError(
+    'entry',
+    `Entry ${index + 1}: ${error.message}`,
+    { index: index + 1, inner: error }
+  );
+  return wrapped;
+}
+
 export function normalizeCoordinateText(input) {
   return String(input)
     .replace(/[\u2212\u2013\u2014\u2010\u2011]/g, '-')
@@ -45,38 +65,42 @@ function parseDegreesComponent(raw, options = {}) {
   let text = normalizeCoordinateText(raw);
   text = stripLabels(text);
   text = text.replace(/^[(\[]+|[)\]]+$/g, '').trim();
-  if (!text) throw new Error('Missing coordinate value');
+  if (!text) fail('missingValue', 'Missing coordinate value');
   if (/[a-z]/i.test(text)) {
-    throw new Error(`Unexpected text in coordinate "${String(raw).trim()}"`);
+    fail('unexpectedText', `Unexpected text in coordinate "${String(raw).trim()}"`, {
+      raw: String(raw).trim(),
+    });
   }
   if (!/^[\s\d.,'"°+\-]+$/.test(text)) {
-    throw new Error(`Invalid characters in coordinate "${String(raw).trim()}"`);
+    fail('invalidCharacters', `Invalid characters in coordinate "${String(raw).trim()}"`, {
+      raw: String(raw).trim(),
+    });
   }
   if ((text.match(/-/g) || []).length > 1) {
-    throw new Error('Invalid minus sign in coordinate');
+    fail('invalidMinus', 'Invalid minus sign in coordinate');
   }
 
   const numberStrings = text.match(/[+-]?(?:\d+(?:\.\d*)?|\.\d+)/g);
   if (!numberStrings || numberStrings.length === 0) {
-    throw new Error('Missing coordinate value');
+    fail('missingValue', 'Missing coordinate value');
   }
   if (numberStrings.length > 3) {
-    throw new Error('Too many numbers in coordinate');
+    fail('tooManyNumbers', 'Too many numbers in coordinate');
   }
 
   const nums = numberStrings.map((s) => Number(s));
   if (nums.some((n) => !Number.isFinite(n))) {
-    throw new Error('Invalid number in coordinate');
+    fail('invalidNumber', 'Invalid number in coordinate');
   }
   if (nums.slice(1).some((n) => n < 0)) {
-    throw new Error('Minutes and seconds cannot be negative');
+    fail('negativeMinutes', 'Minutes and seconds cannot be negative');
   }
 
   const deg = nums[0];
   const min = nums[1] ?? 0;
   const sec = nums[2] ?? 0;
   if (min >= 60 || sec >= 60) {
-    throw new Error('Minutes and seconds must be less than 60');
+    fail('minutesRange', 'Minutes and seconds must be less than 60');
   }
 
   let sign = 1;
@@ -86,10 +110,10 @@ function parseDegreesComponent(raw, options = {}) {
   if (hemi) {
     finalHemi = hemi.toUpperCase();
     if (!'NSEW'.includes(finalHemi)) {
-      throw new Error('Invalid hemisphere');
+      fail('invalidHemisphere', 'Invalid hemisphere');
     }
     if (sign === -1) {
-      throw new Error('Hemisphere conflicts with a negative sign');
+      fail('hemisphereConflict', 'Hemisphere conflicts with a negative sign');
     }
     sign = finalHemi === 'S' || finalHemi === 'W' ? -1 : 1;
   }
@@ -97,16 +121,21 @@ function parseDegreesComponent(raw, options = {}) {
   const value = sign * (Math.abs(deg) + min / 60 + sec / 3600);
   const hemiAxis = finalHemi ? ('NS'.includes(finalHemi) ? 'lat' : 'lng') : null;
   if (axis && hemiAxis && axis !== hemiAxis) {
-    throw new Error(
-      `Expected a ${axis === 'lat' ? 'latitude' : 'longitude'}, got hemisphere ${finalHemi}`
-    );
+    if (axis === 'lat') {
+      fail('expectedLat', `Expected a latitude, got hemisphere ${finalHemi}`, {
+        hemi: finalHemi,
+      });
+    }
+    fail('expectedLng', `Expected a longitude, got hemisphere ${finalHemi}`, {
+      hemi: finalHemi,
+    });
   }
   const finalAxis = axis || hemiAxis;
   if (finalAxis === 'lat' && Math.abs(value) > 90) {
-    throw new Error('Latitude must be between -90 and 90');
+    fail('latRange', 'Latitude must be between -90 and 90');
   }
   if (finalAxis === 'lng' && Math.abs(value) > 180) {
-    throw new Error('Longitude must be between -180 and 180');
+    fail('lngRange', 'Longitude must be between -180 and 180');
   }
 
   return { value, axis: finalAxis };
@@ -135,13 +164,13 @@ export function parseAxisValue(text, axis) {
  */
 export function parseCoordinate(input) {
   if (typeof input !== 'string') {
-    throw new Error('Coordinates must be text');
+    fail('mustBeText', 'Coordinates must be text');
   }
   let s = normalizeCoordinateText(input);
-  if (!s) throw new Error('Enter coordinates');
+  if (!s) fail('enterCoordinates', 'Enter coordinates');
   s = stripLabels(s);
   s = s.replace(/^[(\[]+|[)\]]+$/g, '').trim();
-  if (!s) throw new Error('Enter coordinates');
+  if (!s) fail('enterCoordinates', 'Enter coordinates');
 
   const hemiMatches = [...s.matchAll(/[NSEW]/gi)];
 
@@ -153,10 +182,10 @@ export function parseCoordinate(input) {
         lng: parseDegreesComponent(parts[1], { axis: 'lng' }).value,
       };
     }
-    if (parts.length > 2) throw new Error('Could not parse coordinates');
+    if (parts.length > 2) fail('couldNotParse', 'Could not parse coordinates');
 
     if (!/^[\s\d.,'"°+\-]+$/.test(s)) {
-      throw new Error('Could not parse coordinates');
+      fail('couldNotParse', 'Could not parse coordinates');
     }
     const nums = s.match(/[+-]?(?:\d+(?:\.\d*)?|\.\d+)/g) || [];
     if (nums.length === 2) {
@@ -172,18 +201,18 @@ export function parseCoordinate(input) {
         lng: parseDegreesComponent(nums.slice(half).join(' '), { axis: 'lng' }).value,
       };
     }
-    throw new Error('Could not parse coordinates');
+    fail('couldNotParse', 'Could not parse coordinates');
   }
 
   if (hemiMatches.length !== 2) {
-    throw new Error('Could not parse coordinates');
+    fail('couldNotParse', 'Could not parse coordinates');
   }
 
   const assign = (rawA, hemiA, rawB, hemiB) => {
     const a = parseDegreesComponent(rawA, { hemi: hemiA });
     const b = parseDegreesComponent(rawB, { hemi: hemiB });
     if (a.axis === b.axis) {
-      throw new Error('Expected one latitude and one longitude');
+      fail('expectedOneLatLng', 'Expected one latitude and one longitude');
     }
     return a.axis === 'lat'
       ? { lat: a.value, lng: b.value }
@@ -218,7 +247,7 @@ export function parseCoordinate(input) {
     }
   }
 
-  throw new Error('Could not parse coordinates');
+  fail('couldNotParse', 'Could not parse coordinates');
 }
 
 export function isValidLatLng(lat, lng) {
@@ -639,7 +668,10 @@ export function parseCirclesText(text) {
   entries.forEach((entry, index) => {
     const parts = entry.split(',').map((s) => s.trim());
     if (parts.length !== 3) {
-      throw new Error(`Entry ${index + 1}: expected "lat,lng,radius"`);
+      throw entryError(
+        index,
+        makeError('circleExpected', 'expected "lat,lng,radius"')
+      );
     }
     let lat;
     let lng;
@@ -647,15 +679,28 @@ export function parseCirclesText(text) {
       lat = parseAxisValue(parts[0], 'lat');
       lng = parseAxisValue(parts[1], 'lng');
     } catch (err) {
-      throw new Error(`Entry ${index + 1}: ${err.message}`);
+      throw entryError(
+        index,
+        err && err.code
+          ? err
+          : makeError('couldNotParse', err && err.message ? err.message : 'Could not parse coordinates')
+      );
     }
     const rText = parts[2].replace(/\s+/g, '');
     if (!/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(rText)) {
-      throw new Error(`Entry ${index + 1}: invalid radius "${parts[2]}"`);
+      throw entryError(
+        index,
+        makeError('circleInvalidRadius', `invalid radius "${parts[2]}"`, {
+          value: parts[2],
+        })
+      );
     }
     const radius = Number(rText);
     if (!Number.isFinite(radius) || radius <= 0) {
-      throw new Error(`Entry ${index + 1}: radius must be greater than 0`);
+      throw entryError(
+        index,
+        makeError('circleRadiusPositive', 'radius must be greater than 0')
+      );
     }
     out.push({ lat, lng, radius });
   });

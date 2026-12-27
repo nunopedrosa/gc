@@ -54,6 +54,12 @@ npm test
 - **Responsive** — sidebar + map on desktop; map above the controls on mobile.
 - **Installable PWA** — web app manifest, regular + maskable icons, Apple touch
   icon, theme colour, and a service worker with an offline app shell.
+- **Settings, updates and languages** — top-right Settings gear and native
+  Language selector supporting English and European Portuguese (`pt-PT`) with
+  immediate switching. Settings includes a complete versioned JSON backup
+  (circles + preferences) with previewed replace/merge restore, last-export
+  status, installation/offline help, controlled **Check for updates** and
+  **Update app** actions, privacy help and copyable diagnostics.
 
 ## Install as an app / offline use
 
@@ -66,8 +72,10 @@ recently viewed map tiles, so after one online visit the tool opens and remains
 usable offline for the areas already viewed. Unviewed map tiles still need a
 network connection.
 
-If you change any shell asset, bump `CACHE_VERSION` in `sw.js` so returning
-users receive the updated files.
+If you change any shell asset, bump `VERSION` in `sw.js`, `APP_CONFIG.version`
+in `src/config.js` and `data-version` in `index.html` together so returning
+users receive the updated files. The service worker waits for an explicit
+**Update app** action instead of activating updates silently.
 
 ## Deployment
 
@@ -90,10 +98,14 @@ safety details.
 ## Project layout
 
 ```text
-index.html            Page markup and controls
+index.html            Page markup, controls and settings dialog
 styles.css            UI and marker styling
+src/config.js         Version, palette and backup identity
 src/geo.js            Pure coordinate parsing/formatting and circle solver
-src/app.js            Map, state, persistence, and UI wiring
+src/i18n.js           English / European Portuguese catalogues and translation
+src/backup.js         Versioned backup validation, merge and fingerprinting
+src/pwa.js            Service worker updates, install prompt, cache status
+src/app.js            Map, state, persistence, settings and UI wiring
 sw.js                 Service worker (app-shell precache + runtime caching)
 manifest.webmanifest  PWA manifest
 icons/                App icons, maskable icons, Apple touch icon, favicon
@@ -102,7 +114,8 @@ scripts/deploy*.sh    Host-side deployment wrapper and shared engine
 deploy-files.txt      Reviewed public file allowlist
 hosting/              DreamHost Apache header/MIME template
 docs/DEPLOYMENT.md    Host deployment guide
-test/geo.test.js      Unit tests (node:test)
+test/geo.test.js      Coordinate and solver unit tests (node:test)
+test/app.test.js      I18n, backup, version and inventory tests (node:test)
 ```
 
 ## Notes

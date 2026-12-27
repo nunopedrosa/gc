@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-version="1.1.0">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -38,8 +38,8 @@
             </svg>
           </div>
           <div class="brand-text">
-            <h1>Reverse Geocache Helper</h1>
-            <p>Triangulate from distance circles</p>
+            <h1 data-i18n="app.title">Reverse Geocache Helper</h1>
+            <p data-i18n="app.subtitle">Triangulate from distance circles</p>
           </div>
         </div>
         <div class="top-actions">
@@ -47,6 +47,7 @@
             id="locate-btn"
             class="btn secondary"
             type="button"
+            data-i18n-title="header.myLocationTitle"
             title="Center the map on your current location"
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -54,32 +55,55 @@
               <circle cx="12" cy="12" r="2.5" />
               <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
             </svg>
-            <span>My location</span>
+            <span data-i18n="header.myLocation">My location</span>
           </button>
           <button
             id="fit-btn"
             class="btn secondary"
             type="button"
+            data-i18n-title="header.fitMapTitle"
             title="Fit all circles and points on the map"
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
             </svg>
-            <span>Fit map</span>
+            <span data-i18n="header.fitMap">Fit map</span>
           </button>
+          <button
+            id="settings-btn"
+            class="btn secondary header-icon-btn"
+            type="button"
+            data-i18n-aria-label="settings.open"
+            data-i18n-title="settings.open"
+            aria-label="Settings"
+            title="Settings"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m9 3 .7-2h4.6l.7 2 2 1.2 2.1-.4 2.3 4-1.4 1.6v2.4l1.4 1.6-2.3 4-2.1-.4-2 1.2-.7 2H9.7l-.7-2-2-1.2-2.1.4-2.3-4L4 11.8V9.4L2.6 7.8l2.3-4 2.1.4Z" transform="translate(0 1)" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+          </button>
+          <select
+            id="language-select"
+            class="language-select"
+            aria-label="Language: English"
+          >
+            <option value="en">🇬🇧</option>
+            <option value="pt-PT">🇵🇹</option>
+          </select>
         </div>
       </header>
 
-      <aside class="sidebar" aria-label="Reverse geocaching tools">
+      <aside class="sidebar" aria-label="Reverse geocaching tools" data-i18n-aria-label="sidebar.label">
         <section class="card" id="point-card">
           <div class="card-heading">
-            <h2>Point</h2>
-            <span class="hint-inline">Click map to pick</span>
+            <h2 data-i18n="point.title">Point</h2>
+            <span class="hint-inline" data-i18n="point.clickMap">Click map to pick</span>
           </div>
 
           <div class="point-fields">
             <label class="inline-field" for="coord-input">
-              <span class="inline-label">Coordinate</span>
+              <span class="inline-label" data-i18n="point.coordinate">Coordinate</span>
               <input
                 id="coord-input"
                 class="mono coord-input"
@@ -88,6 +112,7 @@
                 autocapitalize="characters"
                 spellcheck="false"
                 placeholder="e.g. 43.397, -3.96685"
+                data-i18n-placeholder="point.coordinatePlaceholder"
                 aria-describedby="coord-error point-hint"
               />
             </label>
@@ -95,7 +120,7 @@
 
             <div class="inline-pair">
               <label class="inline-field" for="lat-input">
-                <span class="inline-label">Latitude</span>
+                <span class="inline-label" data-i18n="point.latitude">Latitude</span>
                 <input
                   id="lat-input"
                   class="mono"
@@ -108,7 +133,7 @@
                 />
               </label>
               <label class="inline-field" for="lng-input">
-                <span class="inline-label">Longitude</span>
+                <span class="inline-label" data-i18n="point.longitude">Longitude</span>
                 <input
                   id="lng-input"
                   class="mono"
@@ -124,7 +149,7 @@
 
             <div class="add-row">
               <label class="inline-field radius-field" for="radius-input">
-                <span class="inline-label">Radius (m)</span>
+                <span class="inline-label" data-i18n="point.radius">Radius (m)</span>
                 <input
                   id="radius-input"
                   class="mono"
@@ -138,12 +163,12 @@
               <button id="add-btn" class="btn primary" type="button" disabled>
                 Add circle
               </button>
-              <button id="cancel-edit-btn" class="btn ghost" type="button" hidden>
+              <button id="cancel-edit-btn" class="btn ghost" type="button" hidden data-i18n="point.cancel">
                 Cancel
               </button>
             </div>
 
-            <div class="format-list" aria-label="Selected point coordinate formats">
+            <div class="format-list" aria-label="Selected point coordinate formats" data-i18n-aria-label="point.formatsAria">
               <div class="format-row">
                 <span class="fmt-label">DMM</span>
                 <code id="point-dmm">—</code>
@@ -151,10 +176,11 @@
                   class="copy-btn"
                   type="button"
                   data-copy-point="dmm"
+                  data-i18n-aria-label="point.copyDmmAria"
                   aria-label="Copy DMM coordinates"
                   disabled
                 >
-                  Copy
+                  <span data-i18n="point.copy">Copy</span>
                 </button>
               </div>
               <div class="format-row">
@@ -164,10 +190,11 @@
                   class="copy-btn"
                   type="button"
                   data-copy-point="dms"
+                  data-i18n-aria-label="point.copyDmsAria"
                   aria-label="Copy DMS coordinates"
                   disabled
                 >
-                  Copy
+                  <span data-i18n="point.copy">Copy</span>
                 </button>
               </div>
             </div>
@@ -180,21 +207,23 @@
 
         <section class="card" id="circles-card">
           <div class="card-heading">
-            <h2>Circles <span id="circle-count" class="count-badge">0</span></h2>
-            <button id="clear-all-btn" class="text-btn danger" type="button" disabled>
+            <h2>
+              <span data-i18n="circles.title">Circles</span>
+              <span id="circle-count" class="count-badge">0</span>
+            </h2>
+            <button id="clear-all-btn" class="text-btn danger" type="button" disabled data-i18n="circles.clearAll">
               Clear all
             </button>
           </div>
           <ul id="circle-list" class="circle-list"></ul>
-          <p id="circle-empty" class="empty-state">
+          <p id="circle-empty" class="empty-state" data-i18n="circles.empty">
             No circles yet. Pick a point, enter a distance, and add one.
           </p>
 
           <details class="data-details" id="data-details">
-            <summary>Import / export</summary>
-            <p class="hint">
-              One entry per line or separated by <code>;</code>:
-              <code>lat,lng,radius;</code>. DMM coordinates work too.
+            <summary data-i18n="circles.dataSummary">Import / export circle text</summary>
+            <p class="hint" data-i18n="circles.dataHint">
+              Quick circle list only: one lat,lng,radius entry per line (or separated by ;). DMM coordinates work too. For a complete backup including preferences, use Settings → Data and backups.
             </p>
             <textarea
               id="data-textarea"
@@ -202,16 +231,17 @@
               rows="4"
               spellcheck="false"
               aria-label="Circles in lat,lng,radius format"
+              data-i18n-aria-label="circles.dataTextareaAria"
             ></textarea>
             <p id="data-error" class="field-error" role="alert" hidden></p>
             <div class="data-actions">
-              <button id="apply-data-btn" class="btn secondary small" type="button">
+              <button id="apply-data-btn" class="btn secondary small" type="button" data-i18n="circles.apply">
                 Apply
               </button>
-              <button id="copy-data-btn" class="btn ghost small" type="button">
+              <button id="copy-data-btn" class="btn ghost small" type="button" data-i18n="circles.copyText">
                 Copy text
               </button>
-              <button id="share-btn" class="btn ghost small" type="button">
+              <button id="share-btn" class="btn ghost small" type="button" data-i18n="circles.copyLink">
                 Copy link
               </button>
             </div>
@@ -220,10 +250,10 @@
 
         <section class="card solution-card" id="solution-card">
           <div class="card-heading">
-            <h2>Solution</h2>
+            <h2 data-i18n="solution.title">Solution</h2>
             <span id="solution-status" class="hint-inline"></span>
           </div>
-          <p id="solution-empty" class="empty-state">
+          <p id="solution-empty" class="empty-state" data-i18n="solution.empty">
             Add at least two circles to calculate the best-fit location.
           </p>
           <div id="solution-body" hidden>
@@ -231,7 +261,7 @@
               <span id="sol-badge" class="accuracy-badge">—</span>
               <span id="sol-detail" class="sol-detail"></span>
             </div>
-            <div class="format-list" aria-label="Solution coordinate formats">
+            <div class="format-list" aria-label="Solution coordinate formats" data-i18n-aria-label="solution.formatsAria">
               <div class="format-row">
                 <span class="fmt-label">DMM</span>
                 <code id="sol-dmm">—</code>
@@ -239,9 +269,10 @@
                   class="copy-btn"
                   type="button"
                   data-copy-solution="dmm"
+                  data-i18n-aria-label="solution.copyDmmAria"
                   aria-label="Copy solution in DMM"
                 >
-                  Copy
+                  <span data-i18n="point.copy">Copy</span>
                 </button>
               </div>
               <div class="format-row">
@@ -251,32 +282,34 @@
                   class="copy-btn"
                   type="button"
                   data-copy-solution="dms"
+                  data-i18n-aria-label="solution.copyDmsAria"
                   aria-label="Copy solution in DMS"
                 >
-                  Copy
+                  <span data-i18n="point.copy">Copy</span>
                 </button>
               </div>
               <div class="format-row">
-                <span class="fmt-label">DD</span>
+                <span class="fmt-label" data-i18n="solution.dd">DD</span>
                 <code id="sol-dd">—</code>
                 <button
                   class="copy-btn"
                   type="button"
                   data-copy-solution="dd"
+                  data-i18n-aria-label="solution.copyDdAria"
                   aria-label="Copy solution in decimal degrees"
                 >
-                  Copy
+                  <span data-i18n="point.copy">Copy</span>
                 </button>
               </div>
             </div>
             <div class="solution-actions">
-              <button id="center-solution-btn" class="btn secondary small" type="button">
+              <button id="center-solution-btn" class="btn secondary small" type="button" data-i18n="solution.center">
                 Center on map
               </button>
             </div>
             <p id="alt-note" class="alt-note" hidden></p>
             <details class="residuals" id="residuals-details">
-              <summary>Residuals</summary>
+              <summary data-i18n="solution.residuals">Residuals</summary>
               <ul id="residual-list" class="residual-list"></ul>
             </details>
           </div>
@@ -284,8 +317,147 @@
       </aside>
 
       <main class="map-wrap">
-        <div id="map" role="application" aria-label="Interactive map"></div>
+        <div
+          id="map"
+          role="application"
+          aria-label="Interactive map"
+          data-i18n-aria-label="map.label"
+        ></div>
       </main>
+    </div>
+
+    <div id="settings-overlay" class="modal-backdrop" hidden>
+      <section
+        id="settings-panel"
+        class="settings-panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="settings-title"
+        tabindex="-1"
+      >
+        <header class="settings-header">
+          <h2 id="settings-title" data-i18n="settings.title">Settings</h2>
+          <button
+            id="settings-close"
+            class="icon-btn settings-close"
+            type="button"
+            aria-label="Close settings"
+            data-i18n-aria-label="settings.close"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 6 12 12M6 18 18 6" />
+            </svg>
+          </button>
+        </header>
+
+        <div class="settings-body" id="settings-body">
+          <section class="settings-section">
+            <h3 data-i18n="settings.languageTitle">Language</h3>
+            <label class="settings-row" for="settings-language">
+              <span data-i18n="settings.languageLabel">Interface language</span>
+              <select id="settings-language" class="language-select">
+                <option value="en">🇬🇧</option>
+                <option value="pt-PT">🇵🇹</option>
+              </select>
+            </label>
+            <p class="hint" data-i18n="settings.languageHint">
+              Changes take effect immediately and are saved on this device.
+            </p>
+            <p id="settings-language-error" class="field-error" role="alert" hidden></p>
+          </section>
+
+          <section class="settings-section">
+            <h3 data-i18n="settings.dataTitle">Data and backups</h3>
+            <p class="hint" data-i18n="settings.dataHint">
+              Circles are stored in this browser on this device and can be lost if site data is cleared. Export a complete backup before clearing site data or moving to another device. The quick text export in Circles contains circles only; this backup also includes preferences.
+            </p>
+            <div class="settings-actions">
+              <button id="export-backup-btn" class="btn secondary small" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 15V3M8 7l4-4 4 4M4 16v5h16v-5" />
+                </svg>
+                <span data-i18n="settings.exportBackup">Export backup</span>
+              </button>
+              <button id="import-backup-btn" class="btn secondary small" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5" />
+                </svg>
+                <span data-i18n="settings.importBackup">Import backup</span>
+              </button>
+              <input id="backup-file-input" type="file" accept=".json,application/json" hidden />
+            </div>
+            <p id="last-export-status" class="hint" data-i18n="settings.noExport">
+              No complete backup exported on this device yet.
+            </p>
+            <p id="backup-error" class="field-error" role="alert" hidden></p>
+            <div id="backup-preview" class="backup-preview" hidden></div>
+          </section>
+
+          <section class="settings-section">
+            <h3 data-i18n="settings.installTitle">Installation and offline help</h3>
+            <p id="install-status" class="hint"></p>
+            <button id="install-btn" class="btn secondary small" type="button" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12m-4-4 4 4 4-4M4 18v3h16v-3" />
+              </svg>
+              <span data-i18n="settings.install">Install app</span>
+            </button>
+            <p class="hint" data-i18n="settings.installHelp">
+              Use your browser menu to install, or on iPhone/iPad tap Share and Add to Home Screen.
+            </p>
+            <p id="offline-status" class="hint" role="status"></p>
+            <p class="hint" data-i18n="settings.offlineException">
+              Offline use needs an initial online visit so the app shell and map library can be cached. Unviewed map tiles still need a connection.
+            </p>
+            <p id="connection-status" class="hint" role="status"></p>
+          </section>
+
+          <section class="settings-section">
+            <h3 data-i18n="settings.updatesTitle">Updates</h3>
+            <p id="update-status" class="hint" role="status"></p>
+            <div class="settings-actions">
+              <button id="check-update-btn" class="btn secondary small" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 7a9 9 0 1 0 1 9M20 2v5h-5" />
+                  <path d="m8 12 3 3 5-6" />
+                </svg>
+                <span data-i18n="settings.checkUpdates">Check for updates</span>
+              </button>
+              <button id="update-app-btn" class="btn primary small" type="button" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 7a9 9 0 1 0 1 9M20 2v5h-5M12 8v9m-4-4 4 4 4-4" />
+                </svg>
+                <span data-i18n="settings.updateApp">Update app</span>
+              </button>
+            </div>
+          </section>
+
+          <section class="settings-section">
+            <h3 data-i18n="settings.helpTitle">Help and privacy</h3>
+            <p class="hint" data-i18n="settings.helpPrivacy">
+              Everything runs in your browser. Circles and preferences stay on this device; nothing is uploaded. Share links encode circles in the URL fragment, so share them only with people you trust. Map tiles and the Leaflet library are requested from external providers when online.
+            </p>
+            <p class="hint" data-i18n="settings.diagnosticsHint">
+              Technical diagnostics exclude circles, coordinates and personal data.
+            </p>
+            <button id="diagnostics-btn" class="btn secondary small" type="button">
+              <span data-i18n="settings.copyDiagnostics">Copy diagnostics</span>
+            </button>
+            <p id="diagnostics-status" class="hint" role="status"></p>
+            <textarea
+              id="diagnostics-text"
+              class="mono diagnostics-text"
+              rows="6"
+              readonly
+              hidden
+              aria-label="Technical diagnostics"
+              data-i18n-aria-label="settings.diagnosticsAria"
+            ></textarea>
+          </section>
+
+          <p id="settings-version" class="settings-version"></p>
+        </div>
+      </section>
     </div>
 
     <div id="toast" class="toast" role="status" aria-live="polite"></div>

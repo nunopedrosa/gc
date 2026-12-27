@@ -1044,3 +1044,259 @@ textarea {
     scroll-behavior: auto !important;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Header additions and settings panel                                 */
+/* ------------------------------------------------------------------ */
+
+.brand {
+  flex: 1 1 auto;
+}
+
+.header-icon-btn {
+  width: 37px;
+  padding: 0;
+}
+
+.top-actions .header-icon-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+.language-select {
+  height: 37px;
+  padding: 0 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.language-select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(232, 89, 12, 0.14);
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(20, 20, 28, 0.5);
+}
+
+.settings-panel {
+  width: min(560px, 100%);
+  max-height: min(88vh, 820px);
+  max-height: min(88dvh, 820px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 18px 50px rgba(15, 15, 25, 0.3);
+  outline: none;
+}
+
+.settings-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex: 0 0 auto;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.settings-header h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 750;
+}
+
+.settings-close {
+  width: 32px;
+  height: 32px;
+}
+
+.settings-close svg {
+  width: 16px;
+  height: 16px;
+}
+
+.settings-body {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  padding: 14px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.settings-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.settings-section:last-of-type {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.settings-section h3 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 750;
+  color: #2f2f37;
+}
+
+.settings-section .hint {
+  margin: 0;
+}
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #4c4c56;
+}
+
+.settings-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 3px;
+}
+
+.settings-actions .btn svg,
+.settings-section > .btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.backup-preview {
+  width: 100%;
+  margin-top: 4px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fbfaf8;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.backup-preview-title {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 750;
+}
+
+.backup-modes {
+  margin: 0;
+  padding: 7px 8px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.backup-modes legend {
+  padding: 0 4px;
+  font-size: 11px;
+  font-weight: 650;
+  color: #4c4c56;
+}
+
+.backup-radio,
+.backup-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: #383840;
+  cursor: pointer;
+}
+
+.backup-check {
+  margin-top: 2px;
+}
+
+.backup-preview .settings-actions {
+  margin-top: 4px;
+}
+
+#backup-error {
+  white-space: pre-line;
+}
+
+.diagnostics-text {
+  width: 100%;
+  min-height: 110px;
+  margin-top: 2px;
+  font-size: 11px;
+}
+
+.map-fallback {
+  padding: 24px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media (max-width: 520px) {
+  .top-actions {
+    gap: 5px;
+  }
+
+  .top-actions .header-icon-btn {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+  }
+
+  .top-actions .header-icon-btn svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .language-select {
+    height: 32px;
+    padding: 0 4px;
+    font-size: 15px;
+  }
+
+  .modal-backdrop {
+    padding: 8px;
+  }
+
+  .settings-panel {
+    max-height: calc(100vh - 16px);
+    max-height: calc(100dvh - 16px);
+  }
+}

@@ -1,7 +1,8 @@
-/* Service worker for Reverse Geocache Helper */
+/* Service worker for Reverse Geocache Helper. Keep VERSION aligned with src/config.js. */
 
+const VERSION = '1.1.0';
 const CACHE_PREFIX = 'reverse-geocache-helper-';
-const CACHE_VERSION = 'v2';
+const CACHE_VERSION = VERSION;
 const SHELL_CACHE = `${CACHE_PREFIX}shell-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `${CACHE_PREFIX}runtime-${CACHE_VERSION}`;
 const TILE_CACHE = `${CACHE_PREFIX}tiles-${CACHE_VERSION}`;
@@ -14,6 +15,10 @@ const SHELL_PATHS = [
   '',
   'index.html',
   'styles.css',
+  'src/config.js',
+  'src/i18n.js',
+  'src/backup.js',
+  'src/pwa.js',
   'src/app.js',
   'src/geo.js',
   'manifest.webmanifest',
@@ -44,9 +49,8 @@ self.addEventListener('install', (event) => {
         SHELL_ASSETS.map((url) => new Request(url, { cache: 'reload' }))
       );
 
-      // Best-effort prefetch of the pinned Leaflet assets so the first
-      // offline launch still has the map library available. Failure to fetch
-      // a CDN asset should never block installation of the service worker.
+      // Best-effort prefetch of the pinned Leaflet assets so the first offline
+      // launch still has the map library available. Failure never blocks install.
       const runtimeCache = await caches.open(RUNTIME_CACHE);
       await Promise.allSettled(
         CDN_ASSETS.map(async (url) => {
@@ -58,12 +62,11 @@ self.addEventListener('install', (event) => {
               await runtimeCache.put(url, response);
             }
           } catch {
-            // Offline during install: runtime fetch handling will cache later.
+            // Runtime fetch handling will cache these once online.
           }
         })
       );
-
-      await self.skipWaiting();
+      // Controlled updates: wait for the user to request activation.
     })()
   );
 });
@@ -109,24 +112,15 @@ async function cacheFirst(request, cacheName) {
   }
 }
 
-async function networkFirstNavigation(request) {
+async function handleNavigation() {
   const cache = await caches.open(SHELL_CACHE);
+  const cached =
+    (await cache.match(INDEX_URL)) || (await cache.match(ROOT_URL));
+  if (cached) return cached;
   try {
-    const response = await fetch(request);
-    if (isCacheable(response)) {
-      const url = new URL(request.url);
-      if (url.pathname === '/' || url.pathname.endsWith('/index.html')) {
-        await cache.put(INDEX_URL, response.clone());
-      }
-    }
-    return response;
+    return await fetch(new Request(INDEX_URL, { cache: 'no-store' }));
   } catch {
-    return (
-      (await cache.match(INDEX_URL)) ||
-      (await cache.match(ROOT_URL)) ||
-      (await cache.match(request)) ||
-      Response.error()
-    );
+    return Response.error();
   }
 }
 
@@ -157,6 +151,51 @@ function handleStaleWhileRevalidate(event, request, cacheName, maxEntries) {
   );
 }
 
+async function findMissing(cacheName, urls) {
+  const cache = await caches.open(cacheName);
+  const missing = [];
+  for (const url of urls) {
+    const match = await cache.match(url, { ignoreVary: true });
+    if (!match) missing.push(url);
+  }
+  return missing;
+}
+
+self.addEventListener('message', (event) => {
+  const data = event.data || {};
+  const reply = (message) => {
+    if (event.ports && event.ports[0]) event.ports[0].postMessage(message);
+    else if (event.source) event.source.postMessage(message);
+  };
+
+  if (data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+    return;
+  }
+
+  if (data.type === 'CACHE_STATUS') {
+    Promise.all([
+      findMissing(SHELL_CACHE, SHELL_ASSETS),
+      findMissing(RUNTIME_CACHE, CDN_ASSETS),
+    ])
+      .then((results) => {
+        const missing = results[0].concat(results[1]);
+        reply({
+          type: 'CACHE_STATUS_RESULT',
+          ready: missing.length === 0,
+          missing: missing,
+        });
+      })
+      .catch(() => {
+        reply({
+          type: 'CACHE_STATUS_RESULT',
+          ready: false,
+          missing: SHELL_ASSETS.concat(CDN_ASSETS),
+        });
+      });
+  }
+});
+
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
@@ -171,7 +210,7 @@ self.addEventListener('fetch', (event) => {
 
   if (url.origin === self.location.origin) {
     if (request.mode === 'navigate') {
-      event.respondWith(networkFirstNavigation(request));
+      event.respondWith(handleNavigation());
     } else {
       event.respondWith(cacheFirst(request, SHELL_CACHE));
     }
