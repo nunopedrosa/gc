@@ -1,7 +1,7 @@
 /* Service worker for Reverse Geocache Helper */
 
 const CACHE_PREFIX = 'reverse-geocache-helper-';
-const CACHE_VERSION = 'v1';
+const CACHE_VERSION = 'v2';
 const SHELL_CACHE = `${CACHE_PREFIX}shell-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `${CACHE_PREFIX}runtime-${CACHE_VERSION}`;
 const TILE_CACHE = `${CACHE_PREFIX}tiles-${CACHE_VERSION}`;

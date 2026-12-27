@@ -77,102 +77,105 @@
             <span class="hint-inline">Click map to pick</span>
           </div>
 
-          <label class="field-label" for="coord-input">
-            Coordinate <span class="muted">DD · DMM · DMS</span>
-          </label>
-          <input
-            id="coord-input"
-            class="mono coord-input"
-            type="text"
-            autocomplete="off"
-            autocapitalize="characters"
-            spellcheck="false"
-            placeholder="e.g. 43.397, -3.96685"
-            aria-describedby="coord-error point-hint"
-          />
-          <p id="coord-error" class="field-error" role="alert" hidden></p>
-
-          <div class="grid-2">
-            <label class="field-label" for="lat-input">
-              Latitude
+          <div class="point-fields">
+            <label class="inline-field" for="coord-input">
+              <span class="inline-label">Coordinate</span>
               <input
-                id="lat-input"
-                class="mono"
-                type="number"
-                step="any"
-                min="-90"
-                max="90"
-                inputmode="decimal"
-                placeholder="43.397"
+                id="coord-input"
+                class="mono coord-input"
+                type="text"
+                autocomplete="off"
+                autocapitalize="characters"
+                spellcheck="false"
+                placeholder="e.g. 43.397, -3.96685"
+                aria-describedby="coord-error point-hint"
               />
             </label>
-            <label class="field-label" for="lng-input">
-              Longitude
-              <input
-                id="lng-input"
-                class="mono"
-                type="number"
-                step="any"
-                min="-180"
-                max="180"
-                inputmode="decimal"
-                placeholder="-3.96685"
-              />
-            </label>
-          </div>
+            <p id="coord-error" class="field-error" role="alert" hidden></p>
 
-          <div class="format-list" aria-label="Selected point coordinate formats">
-            <div class="format-row">
-              <span class="fmt-label">DMM</span>
-              <code id="point-dmm">—</code>
-              <button
-                class="copy-btn"
-                type="button"
-                data-copy-point="dmm"
-                aria-label="Copy DMM coordinates"
-                disabled
-              >
-                Copy
+            <div class="inline-pair">
+              <label class="inline-field" for="lat-input">
+                <span class="inline-label">Latitude</span>
+                <input
+                  id="lat-input"
+                  class="mono"
+                  type="number"
+                  step="any"
+                  min="-90"
+                  max="90"
+                  inputmode="decimal"
+                  placeholder="43.397"
+                />
+              </label>
+              <label class="inline-field" for="lng-input">
+                <span class="inline-label">Longitude</span>
+                <input
+                  id="lng-input"
+                  class="mono"
+                  type="number"
+                  step="any"
+                  min="-180"
+                  max="180"
+                  inputmode="decimal"
+                  placeholder="-3.96685"
+                />
+              </label>
+            </div>
+
+            <div class="add-row">
+              <label class="inline-field radius-field" for="radius-input">
+                <span class="inline-label">Radius (m)</span>
+                <input
+                  id="radius-input"
+                  class="mono"
+                  type="number"
+                  min="0.1"
+                  step="any"
+                  value="100"
+                  inputmode="decimal"
+                />
+              </label>
+              <button id="add-btn" class="btn primary" type="button" disabled>
+                Add circle
+              </button>
+              <button id="cancel-edit-btn" class="btn ghost" type="button" hidden>
+                Cancel
               </button>
             </div>
-            <div class="format-row">
-              <span class="fmt-label">DMS</span>
-              <code id="point-dms">—</code>
-              <button
-                class="copy-btn"
-                type="button"
-                data-copy-point="dms"
-                aria-label="Copy DMS coordinates"
-                disabled
-              >
-                Copy
-              </button>
-            </div>
-          </div>
 
-          <div class="add-row">
-            <label class="field-label radius-field" for="radius-input">
-              Radius (m)
-              <input
-                id="radius-input"
-                class="mono"
-                type="number"
-                min="0.1"
-                step="any"
-                value="100"
-                inputmode="decimal"
-              />
-            </label>
-            <button id="add-btn" class="btn primary" type="button" disabled>
-              Add circle
-            </button>
-            <button id="cancel-edit-btn" class="btn ghost" type="button" hidden>
-              Cancel
-            </button>
+            <div class="format-list" aria-label="Selected point coordinate formats">
+              <div class="format-row">
+                <span class="fmt-label">DMM</span>
+                <code id="point-dmm">—</code>
+                <button
+                  class="copy-btn"
+                  type="button"
+                  data-copy-point="dmm"
+                  aria-label="Copy DMM coordinates"
+                  disabled
+                >
+                  Copy
+                </button>
+              </div>
+              <div class="format-row">
+                <span class="fmt-label">DMS</span>
+                <code id="point-dms">—</code>
+                <button
+                  class="copy-btn"
+                  type="button"
+                  data-copy-point="dms"
+                  aria-label="Copy DMS coordinates"
+                  disabled
+                >
+                  Copy
+                </button>
+              </div>
+            </div>
+
+            <p class="hint" id="point-hint">
+              Paste DD/DMM/DMS coordinates or click the map to pick a point.
+            </p>
           </div>
-          <p class="hint" id="point-hint">
-            Paste DD, DMM, or DMS coordinates — or click the map to pick a point.
-          </p>
         </section>
 
         <section class="card" id="circles-card">

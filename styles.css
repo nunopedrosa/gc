@@ -405,24 +405,68 @@ textarea {
   letter-spacing: -0.01em;
 }
 
+#point-card {
+  padding: 11px 12px;
+}
+
+#point-card .card-heading {
+  margin-bottom: 8px;
+}
+
+.point-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.inline-field {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 650;
+  color: #4c4c56;
+}
+
+.inline-label {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+
+.inline-field input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 29px;
+  margin: 0;
+  padding: 5px 7px;
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+.inline-field input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.inline-field input[type="number"]::-webkit-outer-spin-button,
+.inline-field input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
 .coord-input {
-  font-size: 13px;
-  padding: 9px 10px;
+  padding: 5px 7px;
+  font-size: 12px;
 }
 
-.grid-2 {
+.inline-pair {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin-top: 10px;
-}
-
-.grid-2 .field-label {
-  margin-bottom: 0;
-}
-
-.grid-2 input {
-  margin-top: 5px;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 7px;
 }
 
 .field-error {
@@ -430,6 +474,16 @@ textarea {
   font-size: 11.5px;
   line-height: 1.35;
   color: var(--red);
+}
+
+#point-card .field-error {
+  margin: 0;
+}
+
+#point-card .hint {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.35;
 }
 
 .hint {
@@ -479,25 +533,65 @@ textarea {
   line-height: 1.35;
 }
 
+#point-card .format-list {
+  gap: 3px;
+  margin-top: 0;
+}
+
+#point-card .format-row {
+  grid-template-columns: 27px minmax(0, 1fr) auto;
+  gap: 6px;
+  padding: 3px 6px;
+  border-radius: 6px;
+}
+
+#point-card .fmt-label {
+  font-size: 9.5px;
+}
+
+#point-card .format-row code {
+  font-size: 11px;
+}
+
+#point-card .copy-btn {
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 10.5px;
+}
+
 .add-row {
   display: flex;
-  align-items: flex-end;
-  gap: 7px;
-  margin-top: 12px;
+  align-items: center;
+  gap: 5px;
+  margin-top: 0;
 }
 
 .radius-field {
-  flex: 0 0 112px;
-  margin-bottom: 0;
+  flex: 0 1 auto;
+  min-width: 0;
+  margin: 0;
 }
 
 .radius-field input {
-  margin-top: 5px;
+  flex: 0 0 68px;
+  width: 68px;
+  margin: 0;
+}
+
+.add-row .btn {
+  padding: 5px 8px;
+  border-radius: 6px;
+  font-size: 12px;
 }
 
 .add-row .btn.primary {
   flex: 1 1 auto;
   min-width: 0;
+}
+
+.add-row .btn.ghost {
+  flex: 0 0 auto;
+  padding: 5px 6px;
 }
 
 /* ------------------------------------------------------------------ */

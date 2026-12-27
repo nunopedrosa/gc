@@ -584,11 +584,12 @@ function handleLatLngInput() {
 
 function updateEditUI() {
   const isEditing = Boolean(editingId);
-  els.addBtn.textContent = isEditing ? 'Update circle' : 'Add circle';
+  els.addBtn.textContent = isEditing ? 'Update' : 'Add circle';
+  els.addBtn.setAttribute('aria-label', isEditing ? 'Update circle' : 'Add circle');
   els.cancelEditBtn.hidden = !isEditing;
   els.pointHint.textContent = isEditing
-    ? 'Editing a circle — adjust the point or radius, then click Update circle.'
-    : 'Paste DD, DMM, or DMS coordinates — or click the map to pick a point.';
+    ? 'Editing — adjust the point or radius, then click Update.'
+    : 'Paste DD/DMM/DMS coordinates or click the map to pick a point.';
 }
 
 function cancelEdit() {
