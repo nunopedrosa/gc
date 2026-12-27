@@ -1,0 +1,11 @@
+{
+  "name": "reverse-geocache-helper",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A modern reverse geocaching helper: triangulate a location from distance circles.",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test"
+  }
+}

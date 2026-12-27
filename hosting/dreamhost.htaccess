@@ -1,0 +1,22 @@
+# Reverse Geocache Helper static PWA on DreamHost Apache.
+# Installed by scripts/deploy.sh only when the public directory has no .htaccess.
+DirectoryIndex index.html
+Options -Indexes
+
+<IfModule mod_mime.c>
+  AddType application/manifest+json .webmanifest
+  AddType application/javascript .js
+  AddType image/svg+xml .svg
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  <FilesMatch "\.(html|css|js|webmanifest|svg|png)$">
+    Header set Cache-Control "no-cache, max-age=0, must-revalidate"
+  </FilesMatch>
+  <Files "sw.js">
+    Header set Cache-Control "no-cache, no-store, max-age=0, must-revalidate"
+    Header set Service-Worker-Allowed "/"
+  </Files>
+</IfModule>

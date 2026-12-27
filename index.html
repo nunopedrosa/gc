@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Triangulate a location from distance circles — a smarter reverse geocaching helper."
+    />
+    <title>Reverse Geocache Helper</title>
+    <meta name="theme-color" content="#e8590c" />
+    <meta name="color-scheme" content="light" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Geo Helper" />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="8" />
+              <circle cx="12" cy="12" r="3" />
+              <path d="M12 1v3M12 20v3M1 12h3M20 12h3" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1>Reverse Geocache Helper</h1>
+            <p>Triangulate from distance circles</p>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button
+            id="locate-btn"
+            class="btn secondary"
+            type="button"
+            title="Center the map on your current location"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="7" />
+              <circle cx="12" cy="12" r="2.5" />
+              <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
+            </svg>
+            <span>My location</span>
+          </button>
+          <button
+            id="fit-btn"
+            class="btn secondary"
+            type="button"
+            title="Fit all circles and points on the map"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+            </svg>
+            <span>Fit map</span>
+          </button>
+        </div>
+      </header>
+
+      <aside class="sidebar" aria-label="Reverse geocaching tools">
+        <section class="card" id="point-card">
+          <div class="card-heading">
+            <h2>Point</h2>
+            <span class="hint-inline">Click map to pick</span>
+          </div>
+
+          <label class="field-label" for="coord-input">
+            Coordinate <span class="muted">DD · DMM · DMS</span>
+          </label>
+          <input
+            id="coord-input"
+            class="mono coord-input"
+            type="text"
+            autocomplete="off"
+            autocapitalize="characters"
+            spellcheck="false"
+            placeholder="e.g. 43.397, -3.96685"
+            aria-describedby="coord-error point-hint"
+          />
+          <p id="coord-error" class="field-error" role="alert" hidden></p>
+
+          <div class="grid-2">
+            <label class="field-label" for="lat-input">
+              Latitude
+              <input
+                id="lat-input"
+                class="mono"
+                type="number"
+                step="any"
+                min="-90"
+                max="90"
+                inputmode="decimal"
+                placeholder="43.397"
+              />
+            </label>
+            <label class="field-label" for="lng-input">
+              Longitude
+              <input
+                id="lng-input"
+                class="mono"
+                type="number"
+                step="any"
+                min="-180"
+                max="180"
+                inputmode="decimal"
+                placeholder="-3.96685"
+              />
+            </label>
+          </div>
+
+          <div class="format-list" aria-label="Selected point coordinate formats">
+            <div class="format-row">
+              <span class="fmt-label">DMM</span>
+              <code id="point-dmm">—</code>
+              <button
+                class="copy-btn"
+                type="button"
+                data-copy-point="dmm"
+                aria-label="Copy DMM coordinates"
+                disabled
+              >
+                Copy
+              </button>
+            </div>
+            <div class="format-row">
+              <span class="fmt-label">DMS</span>
+              <code id="point-dms">—</code>
+              <button
+                class="copy-btn"
+                type="button"
+                data-copy-point="dms"
+                aria-label="Copy DMS coordinates"
+                disabled
+              >
+                Copy
+              </button>
+            </div>
+          </div>
+
+          <div class="add-row">
+            <label class="field-label radius-field" for="radius-input">
+              Radius (m)
+              <input
+                id="radius-input"
+                class="mono"
+                type="number"
+                min="0.1"
+                step="any"
+                value="100"
+                inputmode="decimal"
+              />
+            </label>
+            <button id="add-btn" class="btn primary" type="button" disabled>
+              Add circle
+            </button>
+            <button id="cancel-edit-btn" class="btn ghost" type="button" hidden>
+              Cancel
+            </button>
+          </div>
+          <p class="hint" id="point-hint">
+            Paste DD, DMM, or DMS coordinates — or click the map to pick a point.
+          </p>
+        </section>
+
+        <section class="card" id="circles-card">
+          <div class="card-heading">
+            <h2>Circles <span id="circle-count" class="count-badge">0</span></h2>
+            <button id="clear-all-btn" class="text-btn danger" type="button" disabled>
+              Clear all
+            </button>
+          </div>
+          <ul id="circle-list" class="circle-list"></ul>
+          <p id="circle-empty" class="empty-state">
+            No circles yet. Pick a point, enter a distance, and add one.
+          </p>
+
+          <details class="data-details" id="data-details">
+            <summary>Import / export</summary>
+            <p class="hint">
+              One entry per line or separated by <code>;</code>:
+              <code>lat,lng,radius;</code>. DMM coordinates work too.
+            </p>
+            <textarea
+              id="data-textarea"
+              class="mono"
+              rows="4"
+              spellcheck="false"
+              aria-label="Circles in lat,lng,radius format"
+            ></textarea>
+            <p id="data-error" class="field-error" role="alert" hidden></p>
+            <div class="data-actions">
+              <button id="apply-data-btn" class="btn secondary small" type="button">
+                Apply
+              </button>
+              <button id="copy-data-btn" class="btn ghost small" type="button">
+                Copy text
+              </button>
+              <button id="share-btn" class="btn ghost small" type="button">
+                Copy link
+              </button>
+            </div>
+          </details>
+        </section>
+
+        <section class="card solution-card" id="solution-card">
+          <div class="card-heading">
+            <h2>Solution</h2>
+            <span id="solution-status" class="hint-inline"></span>
+          </div>
+          <p id="solution-empty" class="empty-state">
+            Add at least two circles to calculate the best-fit location.
+          </p>
+          <div id="solution-body" hidden>
+            <div class="solution-top">
+              <span id="sol-badge" class="accuracy-badge">—</span>
+              <span id="sol-detail" class="sol-detail"></span>
+            </div>
+            <div class="format-list" aria-label="Solution coordinate formats">
+              <div class="format-row">
+                <span class="fmt-label">DMM</span>
+                <code id="sol-dmm">—</code>
+                <button
+                  class="copy-btn"
+                  type="button"
+                  data-copy-solution="dmm"
+                  aria-label="Copy solution in DMM"
+                >
+                  Copy
+                </button>
+              </div>
+              <div class="format-row">
+                <span class="fmt-label">DMS</span>
+                <code id="sol-dms">—</code>
+                <button
+                  class="copy-btn"
+                  type="button"
+                  data-copy-solution="dms"
+                  aria-label="Copy solution in DMS"
+                >
+                  Copy
+                </button>
+              </div>
+              <div class="format-row">
+                <span class="fmt-label">DD</span>
+                <code id="sol-dd">—</code>
+                <button
+                  class="copy-btn"
+                  type="button"
+                  data-copy-solution="dd"
+                  aria-label="Copy solution in decimal degrees"
+                >
+                  Copy
+                </button>
+              </div>
+            </div>
+            <div class="solution-actions">
+              <button id="center-solution-btn" class="btn secondary small" type="button">
+                Center on map
+              </button>
+            </div>
+            <p id="alt-note" class="alt-note" hidden></p>
+            <details class="residuals" id="residuals-details">
+              <summary>Residuals</summary>
+              <ul id="residual-list" class="residual-list"></ul>
+            </details>
+          </div>
+        </section>
+      </aside>
+
+      <main class="map-wrap">
+        <div id="map" role="application" aria-label="Interactive map"></div>
+      </main>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>
